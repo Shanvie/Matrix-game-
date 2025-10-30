@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Mystery Game</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-4 flex items-center justify-center min-h-screen">
+
+    <div class="max-w-xl w-full bg-white p-6 rounded-3xl shadow-2xl border-4 border-purple-300">
+        <h1 class="text-3xl font-bold text-center text-purple-700 mb-2 font-serif">Matrix Mystery Game</h1>
+        <p class="text-center text-gray-500 mb-6 font-medium">Find the missing numbers and beat the clock!</p>
+
+        <!-- Timer and Level Display -->
+        <div class="flex justify-between items-center mb-4">
+            <div id="levelDisplay" class="text-xl font-bold text-gray-800 p-2 bg-yellow-100 rounded-lg shadow-inner">
+                Level: <span id="levelValue" class="text-purple-600">1</span>
+            </div>
+            <div id="timerDisplay" class="text-2xl font-extrabold text-gray-800 p-2 bg-yellow-100 rounded-lg shadow-inner">
+                Time: <span id="timeValue" class="text-purple-600">0.00</span>s
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div id="instructions" class="mb-6 p-4 bg-purple-50 rounded-xl border border-purple-200">
+            <h2 class="text-xl font-semibold text-purple-600 mb-2">How It Works:</h2>
+            <ul class="text-gray-700 space-y-1 text-sm list-inside list-disc">
+                <li>The number in the far right column is the <b>sum of the three numbers</b> in its row.</li>
+                <li>The number in the bottom row is the <b>sum of the three numbers</b> in its column.</li>
+                <li>Fill in the missing values (the blank boxes) to solve the puzzle!</li>
+            </ul>
+        </div>
+        
+        <!-- The Puzzle Grid -->
+        <div id="puzzleGrid" class="puzzle-grid grid w-full rounded-2xl overflow-hidden shadow-lg border-4 border-purple-700">
+            <!-- Row 1 -->
+            <div id="A" class="grid-cell border-b-0 border-r-0 rounded-tl-xl">5</div>
+            <div id="B" class="grid-cell border-b-0 border-x-0">4</div>
+            <div id="C" class="grid-cell border-b-0 border-l-0 border-r-0">6</div>
+            <div id="R1" class="result-cell bg-purple-500 text-white border-b-0 border-l-4 border-purple-700">15</div>
+            
+            <!-- Row 2 -->
+            <div id="D" class="grid-cell border-y-0 border-r-0">2</div>
+            <!-- Missing Input 1 -->
+            <div id="E" class="grid-cell input-cell border-y-0 border-x-0">
+                <input type="number" data-answer="" placeholder="?" class="text-purple-600" oninput="updateInput(this)" />
+            </div>
+            <!-- Missing Input 2 -->
+            <div id="F" class="grid-cell input-cell border-y-0 border-l-0 border-r-0">
+                <input type="number" data-answer="" placeholder="?" class="text-purple-600" oninput="updateInput(this)" />
+            </div>
+            <div id="R2" class="result-cell bg-purple-500 text-white border-y-0 border-l-4 border-purple-700">10</div>
+
+            <!-- Row 3 -->
+            <div id="G" class="grid-cell border-t-0 border-r-0 border-b-0">5</div>
+            <div id="H" class="grid-cell border-t-0 border-x-0 border-b-0">8</div>
+            <div id="I" class="grid-cell border-t-0 border-l-0 border-b-0 border-r-0">5</div>
+            <div id="R3" class="result-cell bg-purple-500 text-white border-t-0 border-l-4 border-purple-700 border-b-0">18</div>
+
+            <!-- Column Sums -->
+            <div id="C1" class="result-cell bg-purple-500 text-white border-r-0 border-t-4 border-purple-700 rounded-bl-xl">12</div>
+            <div id="C2" class="result-cell bg-purple-500 text-white border-x-0 border-t-4 border-purple-700">14</div>
+            <div id="C3" class="result-cell bg-purple-500 text-white border-l-0 border-t-4 border-purple-700 border-r-0">17</div>
+            <div class="grid-cell bg-gray-200 border-t-4 border-l-4 border-purple-700 rounded-br-xl">✓</div>
+        </div>
+
+        <!-- The check button is now optional but kept for manual checking -->
+        <button id="checkBtn" onclick="checkWinCondition()" class="mt-6 w-full py-3 bg-purple-600 text-white font-bold rounded-xl shadow-lg hover:bg-purple-700 transition duration-200 transform hover:scale-105">
+            Check All (or just keep typing!)
+        </button>
+        
+        <div id="feedback" class="mt-4 text-center font-bold text-lg min-h-6"></div>
+    </div>
+
+    <script src="main.js">
+        
+    </script>
+</body>
+</html>

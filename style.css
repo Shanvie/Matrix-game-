@@ -1,0 +1,75 @@
+ /* Custom CSS for a cute, handwritten feel and focus */
+ @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Kalam:wght@300;400;700&display=swap');
+        
+ body {
+     font-family: 'Inter', sans-serif;
+     background-color: #f7f3f8; /* Soft lilac background */
+ }
+ 
+ .puzzle-grid {
+     grid-template-columns: repeat(4, minmax(0, 1fr));
+     grid-template-rows: repeat(4, minmax(0, 1fr));
+ }
+
+ .grid-cell, .result-cell {
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     font-family: 'Kalam', cursive; /* Handwritten font for numbers/inputs */
+     font-size: 1.5rem;
+     min-height: 4rem;
+     border: 2px solid #a78bfa; /* Violet border */
+     transition: all 0.1s ease-in-out;
+ }
+ 
+ .grid-cell {
+     background-color: #fff;
+ }
+
+ .input-cell input {
+     width: 80%;
+     height: 80%;
+     text-align: center;
+     border: none;
+     outline: none;
+     font-size: 1.5rem;
+     font-family: 'Kalam', cursive;
+     background-color: transparent;
+     border-bottom: 2px solid #a78bfa;
+ }
+
+ .result-cell {
+     background-color: #f1e4ff; /* Lighter violet for results */
+     font-weight: bold;
+ }
+
+ /* Feedback classes */
+ .correct-input-style {
+     border: 4px solid #10b981 !important; /* Green ring */
+     background-color: #ecfdf5 !important;
+     color: #065f46;
+ }
+
+ .incorrect-input-style {
+     border: 4px solid #ef4444 !important; /* Red ring */
+     background-color: #fef2f2 !important;
+     color: #991b1b;
+ }
+
+ /* Disabled state for winning */
+ .input-cell.disabled input {
+     pointer-events: none;
+     background-color: #d1d5db; /* Gray out */
+     border-bottom: 2px solid #d1d5db;
+ }
+
+ /* Responsive adjustments */
+ @media (max-width: 600px) {
+     .grid-cell, .result-cell {
+         min-height: 3rem;
+         font-size: 1.2rem;
+     }
+     .input-cell input {
+         font-size: 1.2rem;
+     }
+ }
